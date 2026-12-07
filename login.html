@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Login Administrator | NetVision</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #eaf2ff;
+    background:
+        radial-gradient(circle at top right, #17365f, transparent 40%),
+        #0b1220;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    padding: 38px;
+    border: 1px solid #263b58;
+    border-radius: 18px;
+    background: #111d30;
+    box-shadow: 0 25px 70px #0008;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    background: #173b65;
+    color: #72b8ff;
+    font-size: 30px;
+}
+
+.logo h1 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    margin-top: 8px;
+    color: #91a8c5;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+h2 {
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    color: #91a8c5;
+    font-size: 13px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #344a67;
+    border-radius: 9px;
+    outline: none;
+    background: #0b1525;
+    color: white;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #72b8ff;
+    box-shadow: 0 0 0 3px #72b8ff20;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #2878d0;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #398ee9;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#message {
+    display: none;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#message.error {
+    display: block;
+    background: #51232b;
+    color: #ffb8c0;
+}
+
+#message.success {
+    display: block;
+    background: #173f32;
+    color: #a6f0ca;
+}
+
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #7086a2;
+    font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">
+        <div class="logo-icon">⌘</div>
+        <h1>NETVISION</h1>
+        <p>NETWORK OPERATIONS CENTER</p>
+    </div>
+
+    <h2>Login Administrator</h2>
+    <p class="subtitle">
+        Silakan masuk untuk mengakses dashboard NetVision.
+    </p>
+
+    <form id="loginForm">
+
+        <div class="field">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Masukkan username"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+                required
+            >
+        </div>
+
+        <button type="submit" id="loginButton">
+            LOGIN
+        </button>
+
+        <div id="message" role="alert"></div>
+
+    </form>
+
+    <div class="footer">
+        © 2026 NetVision Monitor · Administrator Access
+    </div>
+
+</div>
+
+<script src="api-config.js"></script>
+
+<script>
+const API = window.NETVISION_API_BASE;
+
+const form = document.getElementById("loginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type;
+}
+
+async function checkSession() {
+    try {
+        const response = await fetch(API + "/me", {
+            credentials: "include"
+        });
+
+        if (response.ok) {
+            window.location.replace("index.html");
+        }
+    } catch (error) {
+        showMessage(
+            "Backend tidak dapat dihubungi. Pastikan Flask berjalan.",
+            "error"
+        );
+    }
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    button.disabled = true;
+    button.textContent = "MEMERIKSA...";
+    message.className = "";
+    message.style.display = "none";
+
+    try {
+        const response = await fetch(API + "/login", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showMessage(
+                result.message || "Login gagal.",
+                "error"
+            );
+            return;
+        }
+
+        showMessage("Login berhasil. Membuka dashboard...", "success");
+
+        setTimeout(function() {
+            window.location.replace("index.html");
+        }, 700);
+
+    } catch (error) {
+        showMessage(
+            "Tidak dapat terhubung ke backend. Periksa server Flask.",
+            "error"
+        );
+    } finally {
+        button.disabled = false;
+        button.textContent = "LOGIN";
+    }
+});
+
+checkSession();
+</script>
+
+</body>
+</html>

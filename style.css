@@ -4,3 +4,1574 @@
 @media(max-width:1050px){.sidebar{width:215px}.main{margin-left:215px}.content{padding:22px}.grid-two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.2s;width:250px}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{padding:0 15px;height:75px;gap:10px}.mobile-menu{display:block}.top-actions{gap:10px}.system-state{display:none}.clock small{display:none}.clock b{font-size:14px}.content{padding:18px 14px 35px}.welcome,.page-intro{align-items:flex-start;flex-direction:column}.welcome h2{font-size:20px}.welcome-actions{width:100%}.stats,.stats.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat strong{font-size:25px}.grid-two.lower{grid-template-columns:1fr}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.filters input{min-width:100%}.topbar h1{font-size:17px}.crumb{font-size:9px}.full-topology{align-items:center}.topo-children{gap:12px}.topo-node{min-width:145px}.topo-child .topo-node{min-width:120px}}
 @media print{.sidebar,.topbar,.page-intro button,.btn,.filters{display:none!important}.main{margin:0}.content{padding:0}.page{display:none!important}#page-reports{display:block!important}.panel,.stat{box-shadow:none;background:white;color:#111;border:1px solid #ccc}body{background:white;color:#111}.stat small,.muted{color:#555}}
+
+.logout-btn {
+    background: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #b02a37;
+}
+
+/* Merapikan posisi waktu dan tombol logout */
+.topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.topbar-right .clock,
+.topbar-right .date,
+.topbar-right .time-info {
+    margin-right: 0;
+}
+
+.logout-btn {
+    margin-left: 0;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   NETVISION UI ENHANCEMENT
+   ========================================= */
+
+/* Sidebar */
+.sidebar {
+    background: linear-gradient(180deg, #0d192b 0%, #0a1423 100%);
+    box-shadow: 8px 0 30px #02081730;
+}
+
+.brand {
+    padding-bottom: 30px;
+}
+
+.brand img {
+    border: 1px solid #344b68;
+    box-shadow: 0 5px 18px #0004;
+}
+
+.nav {
+    min-height: 42px;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+.nav:hover {
+    transform: translateX(3px);
+}
+
+.nav.active {
+    background: linear-gradient(90deg, #1c3b5e, #172b43);
+    color: #fff;
+}
+
+/* Header */
+.topbar {
+    background: #0d1728eF;
+    box-shadow: 0 5px 25px #02081720;
+}
+
+.system-state {
+    padding: 8px 12px;
+    border: 1px solid #35d49a35;
+    border-radius: 30px;
+    background: #35d49a0d;
+}
+
+/* Content */
+.content {
+    animation: pageEnter .35s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome {
+    padding: 22px;
+    border: 1px solid #294563;
+    border-radius: 15px;
+    background:
+        radial-gradient(circle at 90% 10%, #2864a52b, transparent 35%),
+        linear-gradient(120deg, #142944, #111d30);
+}
+
+.welcome h2 {
+    font-size: 25px;
+    letter-spacing: -.7px;
+}
+
+/* Statistics */
+.stat {
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    border-color: #45658a;
+}
+
+.stat strong {
+    letter-spacing: -1px;
+    font-size: 31px;
+}
+
+/* Panels */
+.panel {
+    transition: border-color .2s;
+}
+
+.panel:hover {
+    border-color: #344e6d;
+}
+
+.panel-head {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #263850;
+}
+
+/* Buttons */
+.btn {
+    transition: .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.btn.primary {
+    box-shadow: 0 5px 15px #287fe533;
+}
+
+/* Tables */
+table tbody tr {
+    transition: background .15s;
+}
+
+table tbody tr:hover {
+    background: #1c2e4655;
+}
+
+th {
+    padding-top: 13px;
+    padding-bottom: 13px;
+}
+
+td {
+    line-height: 1.5;
+}
+
+/* Topology */
+.topo-node {
+    box-shadow: 0 8px 25px #02081735;
+    transition: .2s ease;
+}
+
+.topo-node:hover {
+    box-shadow: 0 10px 28px #0006;
+}
+
+/* Modal */
+.modal {
+    border-color: #405b7b;
+    box-shadow: 0 25px 90px #000b;
+}
+
+.modal-back {
+    backdrop-filter: blur(5px);
+}
+
+/* Form */
+input, select, textarea {
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #56a8ff18;
+}
+
+/* Logout */
+.logout-btn {
+    background: linear-gradient(135deg, #b83245, #dc3545);
+    box-shadow: 0 4px 12px #dc354530;
+}
+
+/* Scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #344c69 #0b1525;
+}
+
+*::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #0b1525;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #344c69;
+    border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .welcome {
+        padding: 17px;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
+    }
+
+    .system-state {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   NETVISION - PROFESSIONAL DASHBOARD
+   ========================================= */
+
+/* Dashboard welcome */
+#page-dashboard .welcome {
+    min-height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+#page-dashboard .welcome::after {
+    content: "NOC";
+    position: absolute;
+    right: 35px;
+    top: 5px;
+    font-size: 100px;
+    font-weight: 900;
+    letter-spacing: -8px;
+    color: #ffffff08;
+    pointer-events: none;
+}
+
+#page-dashboard .welcome > div {
+    position: relative;
+    z-index: 1;
+}
+
+#page-dashboard .eyebrow {
+    color: #35d49a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#page-dashboard .welcome p {
+    color: #9fb1c9;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+#page-dashboard .welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Notice */
+#page-dashboard .notice {
+    margin-top: 17px;
+    border: 1px solid #d6a84b35;
+    background: #d6a84b0c;
+    color: #d9c28c;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 12px;
+}
+
+/* KPI cards */
+#page-dashboard .stats {
+    margin-top: 20px;
+    gap: 15px;
+}
+
+#page-dashboard .stat {
+    min-height: 135px;
+    padding: 19px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #14243a, #101c2e);
+}
+
+#page-dashboard .stat-top {
+    color: #a8bad0;
+    font-size: 12px;
+}
+
+#page-dashboard .stat-top i {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #ffffff0c;
+    font-style: normal;
+}
+
+#page-dashboard .stat strong {
+    display: block;
+    margin-top: 13px;
+    font-size: 32px;
+}
+
+#page-dashboard .stat small {
+    color: #8094ad;
+    font-size: 11px;
+}
+
+/* Dashboard panels */
+#page-dashboard .grid-two {
+    margin-top: 18px;
+    gap: 18px;
+}
+
+#page-dashboard .panel {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #142238, #101b2d);
+}
+
+#page-dashboard .panel-head h3 {
+    font-size: 14px;
+    color: #e7eef8;
+}
+
+#page-dashboard .panel-head p {
+    color: #8094ad;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Connection metrics */
+#page-dashboard .metric-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#page-dashboard .metric-row > div {
+    padding: 14px;
+    background: #0b1728;
+    border: 1px solid #293d56;
+    border-radius: 10px;
+}
+
+#page-dashboard .metric-row small {
+    display: block;
+    color: #8195ad;
+    margin-bottom: 8px;
+}
+
+#page-dashboard .metric-row b {
+    color: #e8f1fc;
+    font-size: 22px;
+}
+
+/* Monitoring chart */
+#page-dashboard .chart {
+    min-height: 150px;
+    border-radius: 10px;
+    background: #0b1728;
+    padding: 12px;
+}
+
+/* History table */
+#page-dashboard .table-wrap {
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+#page-dashboard table {
+    min-width: 620px;
+}
+
+#page-dashboard th {
+    color: #91a8c2;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+#page-dashboard td {
+    color: #c5d2e2;
+    font-size: 11px;
+}
+
+/* Empty/loading state */
+#page-dashboard .empty,
+#page-dashboard tbody td[colspan] {
+    color: #8195ad;
+    text-align: center;
+}
+
+/* Dashboard responsive */
+@media (max-width: 950px) {
+    #page-dashboard .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #page-dashboard .welcome-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    #page-dashboard .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #page-dashboard .stat {
+        padding: 14px;
+        min-height: 120px;
+    }
+
+    #page-dashboard .stat strong {
+        font-size: 25px;
+    }
+
+    #page-dashboard .panel {
+        padding: 14px;
+    }
+
+    #page-dashboard .metric-row b {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   NETVISION - PROFESSIONAL NETWORK TOPOLOGY
+   ========================================= */
+
+   #page-topology .page-intro {
+    margin-bottom: 20px;
+}
+
+#page-topology .page-intro h2 {
+    color: #e7effb;
+    font-size: 21px;
+}
+
+#page-topology .page-intro p {
+    color: #8da2bc;
+    font-size: 12px;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+#page-topology > .panel {
+    padding: 22px;
+    min-height: 420px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 0%, #1b3b5c55, transparent 45%),
+        #101d30;
+}
+
+#page-topology .topology-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #293d56;
+}
+
+#page-topology .full-topology {
+    position: relative;
+    min-height: 390px;
+    padding: 35px 15px;
+    overflow: auto;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 25px 25px;
+    border-radius: 12px;
+}
+
+/* Node perangkat */
+#page-topology .topo-node {
+    position: relative;
+    min-width: 155px;
+    padding: 15px;
+    border: 1px solid #35516f;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1b3049, #122137);
+    box-shadow: 0 8px 25px #0003;
+    text-align: center;
+    cursor: pointer;
+}
+
+#page-topology .topo-node:hover {
+    border-color: #35d49a;
+    transform: translateY(-3px);
+}
+
+#page-topology .topo-node.online {
+    border-color: #35d49a99;
+}
+
+#page-topology .topo-node.offline {
+    border-color: #ff6b7b;
+}
+
+#page-topology .topo-node strong {
+    display: block;
+    color: #eaf2fc;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+#page-topology .topo-node small {
+    display: block;
+    color: #91a7c0;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Status */
+#page-topology .topo-node.online::after,
+#page-topology .topo-node.offline::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+#page-topology .topo-node.online::after {
+    background: #35d49a;
+    box-shadow: 0 0 10px #35d49a;
+}
+
+#page-topology .topo-node.offline::after {
+    background: #ff6b7b;
+    box-shadow: 0 0 10px #ff6b7b;
+}
+
+/* Node router utama */
+#page-topology .topo-node.router,
+#page-topology .topo-node.gateway {
+    border: 1px solid #4d9fff;
+    background: linear-gradient(145deg, #1b4770, #142b48);
+}
+
+/* Responsif */
+@media (max-width: 700px) {
+    #page-topology > .panel {
+        padding: 12px;
+    }
+
+    #page-topology .full-topology {
+        min-height: 300px;
+        padding: 20px 8px;
+    }
+
+    #page-topology .topo-node {
+        min-width: 125px;
+        padding: 12px 8px;
+    }
+}
+
+
+/* =====================================
+   NETVISION TOPOLOGY VISUALIZATION
+   ===================================== */
+
+   #page-topology .topology-canvas {
+    width: 100%;
+    overflow: auto;
+    padding: 30px 15px;
+    min-height: 390px;
+
+    background-color: #0b1728;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+
+    background-size: 24px 24px;
+    border-radius: 12px;
+}
+
+#page-topology .topology-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    width: max-content;
+    min-width: 100%;
+}
+
+#page-topology .topo-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 190px;
+    padding: 0 12px;
+}
+
+#page-topology .topo-node {
+    position: relative;
+    width: 190px;
+    min-height: 155px;
+    padding: 17px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: linear-gradient(145deg, #1a3049, #122137);
+    border: 1px solid #38516d;
+    border-radius: 13px;
+
+    box-shadow: 0 8px 25px #0004;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#page-topology .topo-node:hover,
+#page-topology .topo-node:focus-visible {
+    transform: translateY(-4px);
+    border-color: #35d49a;
+    outline: none;
+    box-shadow: 0 10px 30px #0006;
+}
+
+#page-topology .topo-node.online {
+    border-top: 3px solid #35d49a;
+}
+
+#page-topology .topo-node.offline {
+    border-top: 3px solid #ff6b7b;
+}
+
+#page-topology .topo-node.unknown {
+    border-top: 3px solid #f0b84b;
+}
+
+#page-topology .topo-icon {
+    font-size: 29px;
+    line-height: 1;
+}
+
+#page-topology .topo-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    max-width: 100%;
+}
+
+#page-topology .topo-info strong {
+    color: #edf4ff;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#page-topology .topo-ip {
+    color: #65b7ff;
+    font-size: 11px;
+}
+
+#page-topology .topo-location {
+    color: #8fa4bd;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+#page-topology .topo-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+#page-topology .topo-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+#page-topology .topo-status.online {
+    color: #35d49a;
+    background: #35d49a18;
+}
+
+#page-topology .topo-status.offline {
+    color: #ff6b7b;
+    background: #ff6b7b18;
+}
+
+#page-topology .topo-status.unknown {
+    color: #f0b84b;
+    background: #f0b84b18;
+}
+
+#page-topology .topo-type {
+    color: #8298b2;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Koneksi antarperangkat */
+#page-topology .topo-connector {
+    width: 2px;
+    height: 30px;
+    background: linear-gradient(
+        to bottom,
+        #35a5ff,
+        #35d49a
+    );
+}
+
+#page-topology .topo-children {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 2px solid #42617f;
+}
+
+/* Responsif */
+@media (max-width: 700px) {
+    #page-topology .topology-canvas {
+        padding: 20px 8px;
+    }
+
+    #page-topology .topo-node {
+        width: 165px;
+        min-height: 145px;
+    }
+
+    #page-topology .topo-branch {
+        min-width: 165px;
+    }
+}
+
+
+/* =====================================
+   NETVISION MINI TOPOLOGY DASHBOARD
+   ===================================== */
+
+   #page-dashboard #miniTopology {
+    max-height: 390px;
+    overflow: auto;
+    padding: 10px 3px;
+}
+
+#page-dashboard .mini-topology-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#page-dashboard .mini-node-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#page-dashboard .mini-node {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    background: #0c192b;
+    border: 1px solid #2b405b;
+    border-left: 3px solid #7d91aa;
+    border-radius: 9px;
+    transition: .2s ease;
+}
+
+#page-dashboard .mini-node:hover {
+    background: #152943;
+    border-color: #4c7097;
+}
+
+#page-dashboard .mini-node.online {
+    border-left-color: #35d49a;
+}
+
+#page-dashboard .mini-node.offline {
+    border-left-color: #ff6b7b;
+}
+
+#page-dashboard .mini-node.unknown {
+    border-left-color: #f0b84b;
+}
+
+#page-dashboard .mini-node-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #ffffff0b;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+#page-dashboard .mini-node-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+
+#page-dashboard .mini-node-info strong {
+    color: #e6effb;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+#page-dashboard .mini-node-info small {
+    color: #8197b1;
+    font-size: 10px;
+}
+
+#page-dashboard .mini-node-status {
+    flex-shrink: 0;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 5px 7px;
+    border-radius: 20px;
+}
+
+#page-dashboard .mini-node-status.online {
+    color: #35d49a;
+    background: #35d49a18;
+}
+
+#page-dashboard .mini-node-status.offline {
+    color: #ff6b7b;
+    background: #ff6b7b18;
+}
+
+#page-dashboard .mini-node-status.unknown {
+    color: #f0b84b;
+    background: #f0b84b18;
+}
+
+/* Indent perangkat turunan */
+#page-dashboard .mini-node-children {
+    margin-left: 20px;
+    padding-left: 12px;
+    border-left: 2px solid #385875;
+}
+
+
+/* =================================
+   NETVISION - INVENTORY ENHANCEMENT
+================================= */
+
+.device-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(59, 130, 246, 0.10);
+    border: 1px solid rgba(59, 130, 246, 0.20);
+    color: #8dbbff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.device-ip {
+    font-family: Consolas, monospace;
+    color: #8dbbff;
+    font-size: 12px;
+    letter-spacing: .2px;
+}
+
+.device-parent {
+    color: #a9b8ca;
+    font-size: 12px;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.table-actions button {
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.10);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.table-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+.table-actions .action-edit {
+    color: #8dbbff;
+    background: rgba(59,130,246,.12);
+    border-color: rgba(59,130,246,.22);
+}
+
+.table-actions .action-status {
+    color: #35d49a;
+    background: rgba(53,212,154,.10);
+    border-color: rgba(53,212,154,.20);
+}
+
+.table-actions .action-delete {
+    color: #ff8290;
+    background: rgba(255,107,123,.10);
+    border-color: rgba(255,107,123,.20);
+}
+
+.inventory-empty {
+    padding: 35px 15px !important;
+    text-align: center;
+    color: #91a2b8;
+}
+
+.inventory-empty-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #6f829b;
+}
+
+.inventory-empty strong,
+.inventory-empty span {
+    display: block;
+}
+
+.inventory-empty strong {
+    color: #e5edf7;
+    margin-bottom: 6px;
+}
+
+.inventory-empty span {
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .table-actions {
+        min-width: 150px;
+    }
+
+    .table-actions button {
+        padding: 6px 8px;
+    }
+}
+
+.device-count {
+    display: inline-flex;
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: #35d49a;
+    background: rgba(53,212,154,.09);
+    border: 1px solid rgba(53,212,154,.18);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =================================
+   NETVISION - MONITORING HISTORY
+================================= */
+
+.monitor-time {
+    color: #aab9cb;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.monitor-latency {
+    color: #8dbbff;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.monitor-loss {
+    color: #e2eaf4;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
+.monitor-condition {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.condition-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.monitor-condition.normal {
+    color: #35d49a;
+    background: rgba(53,212,154,.10);
+}
+
+.monitor-condition.warning {
+    color: #f0b84b;
+    background: rgba(240,184,75,.10);
+}
+
+.monitor-condition.offline {
+    color: #ff6b7b;
+    background: rgba(255,107,123,.10);
+}
+
+.monitor-condition.unknown {
+    color: #9aa9bb;
+    background: rgba(154,169,187,.10);
+}
+
+.monitor-empty {
+    padding: 35px 15px !important;
+    text-align: center;
+    color: #91a2b8;
+}
+
+.monitor-empty-icon {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.monitor-empty strong,
+.monitor-empty span {
+    display: block;
+}
+
+.monitor-empty strong {
+    color: #e5edf7;
+    margin-bottom: 6px;
+}
+
+.monitor-empty span {
+    font-size: 12px;
+}
+
+
+/* NETVISION - MONITORING STATISTICS */
+
+#monLatency,
+#monLoss,
+#gatewayState {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+#monLatency {
+    color: #8dbbff;
+}
+
+#monLoss {
+    color: #35d49a;
+}
+
+#gatewayState.online {
+    color: #35d49a;
+}
+
+#gatewayState.offline {
+    color: #ff6b7b;
+}
+
+#gatewayState.unknown {
+    color: #f0b84b;
+}
+
+.monitor-condition {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.monitor-condition.normal {
+    color: #35d49a;
+    background: rgba(53,212,154,.10);
+}
+
+.monitor-condition.warning {
+    color: #f0b84b;
+    background: rgba(240,184,75,.10);
+}
+
+.monitor-condition.offline {
+    color: #ff6b7b;
+    background: rgba(255,107,123,.10);
+}
+
+.monitor-condition.unknown {
+    color: #9aa9bb;
+    background: rgba(154,169,187,.10);
+}
+
+.monitor-condition .condition-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+
+/* NETVISION - PROFESSIONAL LATENCY CHART */
+
+.latency-chart-wrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.latency-chart-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: #91a2b8;
+    font-size: 12px;
+}
+
+.latency-chart-summary strong {
+    color: #35d49a;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+}
+
+.latency-chart-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.chart-empty {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #91a2b8;
+    text-align: center;
+}
+
+.chart-empty span {
+    font-size: 28px;
+}
+
+.chart-empty strong {
+    color: #e5edf7;
+    font-size: 13px;
+}
+
+.chart-empty small {
+    font-size: 11px;
+}
+
+
+.gateway-details {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.gateway-details div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.gateway-details span {
+    color: #8293a8;
+    font-size: 12px;
+}
+
+.gateway-details strong {
+    color: #e2e8f0;
+    font-size: 12px;
+    text-align: right;
+}
+
+#gatewayState.online {
+    color: #35d49a;
+}
+
+#gatewayState.offline {
+    color: #ff6b7b;
+}
+
+#gatewayState.unknown {
+    color: #f5b942;
+}
+
+
+/* =====================================
+   PERBAIKAN KARTU KUALITAS KONEKSI
+===================================== */
+
+.metric-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 18px 0;
+}
+
+.metric-row > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 10px;
+    background: rgba(148, 163, 184, 0.07);
+}
+
+.metric-row small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #8293a8;
+    white-space: normal;
+}
+
+.metric-row b {
+    display: block;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .metric-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   FIX FINAL - KARTU KUALITAS KONEKSI
+========================================== */
+
+/* Area grafik */
+#latencyChart {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin-top: 18px !important;
+    padding: 0 !important;
+}
+
+/* Pembungkus grafik */
+#latencyChart .latency-chart-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 12px !important;
+    overflow: visible !important;
+}
+
+/* Ringkasan latency */
+#latencyChart .latency-chart-summary {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+    border-radius: 10px !important;
+    background: rgba(148, 163, 184, 0.08) !important;
+    line-height: 1.5 !important;
+}
+
+#latencyChart .latency-chart-summary span {
+    font-size: 12px !important;
+    color: #8293a8 !important;
+}
+
+#latencyChart .latency-chart-summary strong {
+    font-size: 20px !important;
+    color: #35d49a !important;
+    white-space: nowrap !important;
+}
+
+/* Informasi rata-rata */
+#latencyChart .chart-average {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    border-left: 3px solid #35d49a !important;
+    border-radius: 6px !important;
+    background: rgba(148, 163, 184, 0.06) !important;
+    color: #aab8c8 !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+    white-space: normal !important;
+}
+
+/* Grafik SVG */
+#latencyChart svg {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 180px !important;
+    overflow: visible !important;
+    margin: 8px 0 !important;
+}
+
+/* Keterangan bawah grafik */
+.chart-foot {
+    display: flex !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+}
+
+
+/* FIX GRAFIK LATENCY AGAR TIDAK KELUAR KARTU */
+
+#latencyChart {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+#latencyChart .latency-chart-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+#latencyChart svg {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+#latencyChart .latency-chart-summary,
+#latencyChart .chart-average {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Mencegah kartu melebar karena grafik */
+.panel {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* Pembatas khusus grafik latency */
+#latencyChart,
+#latencyChart .latency-chart-wrap,
+#latencyChart .latency-svg-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#latencyChart {
+    overflow: hidden !important;
+}
+
+#latencyChart .latency-chart-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+}
+
+#latencyChart .latency-svg-container {
+    display: block;
+    overflow: hidden;
+}
+
+#latencyChart .latency-svg-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   FIX GRAFIK LATENCY - MONITORING KONEKSI
+========================================== */
+
+/* Lepaskan batas tinggi tetap pada grafik */
+#monitorChart.chart,
+#monitorChart.chart.tall {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* Pembungkus grafik */
+#monitorChart .latency-chart-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* Ringkasan latency */
+#monitorChart .latency-chart-summary {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Rata-rata latency */
+#monitorChart .chart-average {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* SVG mengikuti ukuran kartu */
+#monitorChart svg {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 720 / 280;
+    box-sizing: border-box !important;
+}
+
+/* Keterangan bawah grafik */
+#monitorChart + .chart-foot {
+    display: flex !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+
+/* FIX WARNA STATUS RIWAYAT MONITORING */
+
+#monitoringHistoryRows .status.online {
+    color: #35d49a !important;
+    background-color: rgba(53, 212, 154, 0.12) !important;
+    border: 1px solid rgba(53, 212, 154, 0.35) !important;
+}
+
+#monitoringHistoryRows .status.offline {
+    color: #ff6b7b !important;
+    background-color: rgba(255, 107, 123, 0.12) !important;
+    border: 1px solid rgba(255, 107, 123, 0.35) !important;
+}
+
